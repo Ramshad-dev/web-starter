@@ -70,13 +70,13 @@ public/                # Public static files
 
 ## Commands
 
-- `pnpm dev` - start development server
-- `pnpm build` - typecheck/build production bundle
-- `pnpm preview` - preview production build
-- `pnpm lint` - run ESLint
-- `pnpm typecheck` - run TypeScript checks
-- `pnpm test:e2e` - run Playwright tests
-- `pnpm test:e2e:headed` - run Playwright headed
+- `npm run dev` - start development server
+- `npm run build` - typecheck/build production bundle
+- `npm run preview` - preview production build
+- `npm run lint` - run ESLint
+- `npm run typecheck` - run TypeScript checks
+- `npm run test:e2e` - run Playwright tests
+- `npm run test:e2e:headed` - run Playwright headed
 
 ## Verification Checklist
 

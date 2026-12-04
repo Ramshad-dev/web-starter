@@ -14,20 +14,19 @@ This repository is intentionally **not** a business app or demo product. It incl
 - **Lucide React** - icons
 - **Framer Motion** - subtle motion where useful
 - **Playwright** - browser/e2e testing
-- **pnpm** - package management
+- **npm run** - package management
 
 ## Quick Start
 
 ### Prerequisites
 
 - Node.js 20+ (recommended: latest LTS)
-- pnpm (via Corepack recommended)
+- npm (bundled with Node.js)
 
 ### Install
 
 ```bash
-corepack enable
-pnpm install
+npm install
 ```
 
 ### Configure environment
@@ -41,23 +40,23 @@ cp .env.example .env
 ### Start development
 
 ```bash
-pnpm dev
+npm run dev
 ```
 
 ## Scripts
 
 | Command | Description |
 |---|---|
-| `pnpm dev` | Start Vite dev server |
-| `pnpm build` | Run TypeScript project build and create production bundle |
-| `pnpm preview` | Preview production build locally |
-| `pnpm lint` | Run ESLint with zero warnings allowed |
-| `pnpm lint:fix` | Run ESLint autofix |
-| `pnpm typecheck` | Run TypeScript checks (`tsc -b --noEmit`) |
-| `pnpm test` | Alias for Playwright e2e tests |
-| `pnpm test:e2e` | Run Playwright tests (desktop + mobile Chromium) |
-| `pnpm test:e2e:ui` | Run Playwright UI mode |
-| `pnpm test:e2e:headed` | Run Playwright in headed mode |
+| `npm run dev` | Start Vite dev server |
+| `npm run build` | Run TypeScript project build and create production bundle |
+| `npm run preview` | Preview production build locally |
+| `npm run lint` | Run ESLint with zero warnings allowed |
+| `npm run lint:fix` | Run ESLint autofix |
+| `npm run typecheck` | Run TypeScript checks (`tsc -b --noEmit`) |
+| `npm run test` | Alias for Playwright e2e tests |
+| `npm run test:e2e` | Run Playwright tests (desktop + mobile Chromium) |
+| `npm run test:e2e:ui` | Run Playwright UI mode |
+| `npm run test:e2e:headed` | Run Playwright in headed mode |
 
 ## Project Structure
 
@@ -118,7 +117,7 @@ This template is configured for shadcn/ui (`components.json`) with aliases:
 To add components with the shadcn CLI:
 
 ```bash
-pnpm dlx shadcn@latest add <component>
+npx shadcn@latest add <component>
 ```
 
 Prefer adding only components you need. After generation, review the output for:
@@ -140,8 +139,8 @@ Tests live in `tests/e2e/`.
 Run:
 
 ```bash
-pnpm exec playwright install chromium
-pnpm test:e2e
+npx playwright install chromium
+npm run test:e2e
 ```
 
 > In restricted environments, browser download may fail. Document the limitation; do not claim tests passed.

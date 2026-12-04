@@ -5,31 +5,30 @@ This document covers day-to-day development, verification, and extension pattern
 ## Prerequisites
 
 - Node.js 20+ (LTS recommended)
-- pnpm via Corepack (`corepack enable`)
+- npm (bundled with Node.js)
 - Playwright Chromium browser for e2e tests
 
 ## Setup
 
 ```bash
-corepack enable
-pnpm install
+npm install
 cp .env.example .env
-pnpm exec playwright install chromium
+npx playwright install chromium
 ```
 
 ## Common Commands
 
 | Command | Purpose |
 |---|---|
-| `pnpm dev` | Start Vite dev server |
-| `pnpm build` | TypeScript project build + Vite production build |
-| `pnpm preview` | Serve the production build locally |
-| `pnpm lint` | ESLint check (`--max-warnings=0`) |
-| `pnpm lint:fix` | ESLint autofix |
-| `pnpm typecheck` | TypeScript no-emit check |
-| `pnpm test:e2e` | Playwright tests across configured projects |
-| `pnpm test:e2e:headed` | Playwright in headed mode |
-| `pnpm test:e2e:ui` | Playwright UI mode |
+| `npm run dev` | Start Vite dev server |
+| `npm run build` | TypeScript project build + Vite production build |
+| `npm run preview` | Serve the production build locally |
+| `npm run lint` | ESLint check (`--max-warnings=0`) |
+| `npm run lint:fix` | ESLint autofix |
+| `npm run typecheck` | TypeScript no-emit check |
+| `npm run test:e2e` | Playwright tests across configured projects |
+| `npm run test:e2e:headed` | Playwright in headed mode |
+| `npm run test:e2e:ui` | Playwright UI mode |
 
 ## Environment Variables
 
@@ -57,14 +56,14 @@ Never commit real secrets. For sensitive values, use deployment/runtime secret m
 The project includes `components.json` configured for this structure.
 
 ```bash
-pnpm dlx shadcn@latest add button
+npx shadcn@latest add button
 ```
 
 After adding:
 1. Review generated code for token usage and accessibility.
 2. Ensure imports use `@/` aliases.
 3. Export/use consistently with existing UI primitives.
-4. Run `pnpm lint` and `pnpm typecheck`.
+4. Run `npm run lint` and `npm run typecheck`.
 
 ## Playwright
 
@@ -85,8 +84,8 @@ Configuration: `playwright.config.ts`
 ### Running specific tests
 
 ```bash
-pnpm test:e2e -- tests/e2e/smoke.spec.ts
-pnpm test:e2e -- --project=desktop-chromium
+npm run test:e2e -- tests/e2e/smoke.spec.ts
+npm run test:e2e -- --project=desktop-chromium
 ```
 
 ## Verification Workflow
@@ -94,10 +93,10 @@ pnpm test:e2e -- --project=desktop-chromium
 Before handing off changes:
 
 ```bash
-pnpm lint
-pnpm typecheck
-pnpm build
-pnpm test:e2e
+npm run lint
+npm run typecheck
+npm run build
+npm run test:e2e
 ```
 
 Also manually/automatically check:
@@ -110,12 +109,12 @@ Also manually/automatically check:
 
 A CI pipeline should run, in order:
 
-1. `pnpm install --frozen-lockfile`
-2. `pnpm lint`
-3. `pnpm typecheck`
-4. `pnpm build`
-5. `pnpm exec playwright install --with-deps chromium` (Linux CI)
-6. `pnpm test:e2e`
+1. `npm ci`
+2. `npm run lint`
+3. `npm run typecheck`
+4. `npm run build`
+5. `npx playwright install --with-deps chromium` (Linux CI)
+6. `npm run test:e2e`
 
 Store Playwright HTML report/artifacts on failure.
 

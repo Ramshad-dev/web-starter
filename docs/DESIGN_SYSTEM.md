@@ -118,7 +118,7 @@ Theme state is managed by `ThemeProvider` in `src/lib/theme.tsx`.
 ## Adding New Components
 
 1. Check existing `ui/` components before adding a new one.
-2. Prefer shadcn CLI for standard primitives: `pnpm dlx shadcn@latest add <component>`.
+2. Prefer shadcn CLI for standard primitives: `npx shadcn@latest add <component>`.
 3. Adapt generated code to project conventions (tokens, focus, naming, exports).
 4. Add example usage to the reference page only if it helps document the system.
 5. Add/adjust Playwright tests for interactive behavior.

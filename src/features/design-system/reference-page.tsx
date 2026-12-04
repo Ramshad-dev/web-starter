@@ -201,7 +201,7 @@ export function DesignSystemReference() {
               </div>
               <div className="space-y-2">
                 <p className="text-xs font-medium tracking-[0.16em] text-muted-foreground uppercase">Mono</p>
-                <p className="font-mono text-sm text-muted-foreground">pnpm dev · pnpm build · pnpm test:e2e</p>
+                <p className="font-mono text-sm text-muted-foreground">npm run dev · npm run build · npm run test:e2e</p>
               </div>
             </CardContent>
           </Card>
